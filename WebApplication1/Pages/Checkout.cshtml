@@ -1,0 +1,80 @@
+﻿@* Checkout.cshtml - Page de validation *@
+@page
+@model CheckoutModel
+@{
+    ViewData["Title"] = "Validation de la Commande";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">Validation de la Commande</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <form method="post" class="needs-validation">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Vos Informations</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ViewModel.Nom" class="form-label">Nom *</label>
+                                <input asp-for="ViewModel.Nom" class="form-control" required>
+                                <span asp-validation-for="ViewModel.Nom" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ViewModel.Prenom" class="form-label">Prénom *</label>
+                                <input asp-for="ViewModel.Prenom" class="form-control" required>
+                                <span asp-validation-for="ViewModel.Prenom" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ViewModel.Email" class="form-label">Email *</label>
+                            <input asp-for="ViewModel.Email" type="email" class="form-control" required>
+                            <span asp-validation-for="ViewModel.Email" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ViewModel.Telephone" class="form-label">Téléphone</label>
+                            <input asp-for="ViewModel.Telephone" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ViewModel.Adresse" class="form-label">Adresse</label>
+                            <textarea asp-for="ViewModel.Adresse" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Résumé de la Commande</h5>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var item in Model.ViewModel.Panier)
+                        {
+                            <div class="row mb-3 pb-3 border-bottom">
+                                <div class="col-md-8">
+                                    <h6>@item.Nom</h6>
+                                    <small class="text-muted">@item.Prix.ToString("C") x @item.Quantite = @item.Subtotal.ToString("C")</small>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <strong>@item.Subtotal.ToString("C")</strong>
+                                </div>
+                            </div>
+                        }
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Total</h5>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <h5 class="text-primary">@Model.ViewModel.TotalPanier.ToString("C")</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-lg w-100">Confirmer la Commande</button>
+                <a href="/" class="btn btn-secondary btn-lg w-100 mt-2">Continuer les Achats</a>
+            </form>
+        </div>
+    </div>
+</div>

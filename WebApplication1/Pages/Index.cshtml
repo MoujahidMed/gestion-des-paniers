@@ -1,0 +1,93 @@
+﻿@* Index.cshtml - Page d'accueil *@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "E-Commerce";
+}
+
+<div class="container-fluid py-5">
+    <div class="row">
+        <!-- Section Produits -->
+        <div class="col-md-8">
+            <h2>Nos Produits</h2>
+            <div class="row g-4">
+                @foreach (var article in Model.ViewModel.Articles)
+                {
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow-sm">
+                            <img src="@article.ImageUrl" class="card-img-top" alt="@article.Nom" style="height: 250px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title">@article.Nom</h5>
+                                <p class="card-text text-muted">@article.Description</p>
+                                <h6 class="text-primary font-weight-bold">@article.Prix.ToString("C")</h6>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <form method="post" asp-page-handler="Ajouter" class="d-flex gap-2">
+                                    <input type="hidden" name="ArticleIdToAdd" value="@article.Id">
+                                    <input type="number" name="QuantiteToAdd" value="1" min="1" class="form-control" style="width: 60px;">
+                                    <button type="submit" class="btn btn-primary flex-grow-1">Ajouter</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Section Panier -->
+        <div class="col-md-4">
+            <div class="card shadow-lg sticky-top">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Mon Panier (@Model.ViewModel.Panier.Count)</h5>
+                </div>
+                <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                    @if (Model.ViewModel.Panier.Count == 0)
+                    {
+                        <p class="text-muted">Votre panier est vide</p>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.ViewModel.Panier)
+                        {
+                            <div class="mb-3 pb-3 border-bottom">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">@item.Nom</h6>
+                                        <small class="text-muted">@item.Prix.ToString("C") x @item.Quantite</small>
+                                    </div>
+                                    <form method="post" asp-page-handler="Supprimer" style="display: inline;">
+                                        <input type="hidden" name="articleId" value="@item.ArticleId">
+                                        <button type="submit" class="btn btn-sm btn-danger">×</button>
+                                    </form>
+                                </div>
+                                <div class="input-group input-group-sm mt-2">
+                                    <form method="post" asp-page-handler="Modifier" class="d-flex gap-1" style="width: 100%;">
+                                        <input type="hidden" name="articleId" value="@item.ArticleId">
+                                        <input type="number" name="quantite" value="@item.Quantite" min="1" class="form-control">
+                                        <button type="submit" class="btn btn-outline-secondary">OK</button>
+                                    </form>
+                                </div>
+                                <div class="text-end mt-2">
+                                    <strong>@item.Subtotal.ToString("C")</strong>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+                @if (Model.ViewModel.Panier.Count > 0)
+                {
+                    <div class="card-footer bg-light">
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total:</strong>
+                            <strong class="text-primary">@Model.ViewModel.TotalPanier.ToString("C")</strong>
+                        </div>
+                        <a href="/Checkout" class="btn btn-success w-100 mb-2">Valider la Commande</a>
+                        <form method="post" asp-page-handler="Vider" style="display: inline-block; width: 100%;">
+                            <button type="submit" class="btn btn-outline-secondary w-100">Vider le Panier</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

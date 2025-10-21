@@ -1,0 +1,83 @@
+﻿@* Confirmation.cshtml - Page de confirmation *@
+@page
+@model ConfirmationModel
+@{
+    ViewData["Title"] = "Confirmation de Commande";
+}
+
+<div class="container py-5">
+    @if (Model.Commande != null)
+    {
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">✓ Commande Confirmée</h4>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Numéro de Commande</h6>
+                        <h4 class="text-primary">#@Model.Commande.Id</h4>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Date</h6>
+                        <h4>@Model.Commande.DateCommande.ToString("dd/MM/yyyy HH:mm")</h4>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5 class="mt-4">Informations Client</h5>
+                <p><strong>Nom:</strong> @Model.Commande.Client?.Nom @Model.Commande.Client?.Prenom</p>
+                <p><strong>Email:</strong> @Model.Commande.Client?.Email</p>
+                <p><strong>Téléphone:</strong> @Model.Commande.Client?.Telephone</p>
+                <p><strong>Adresse:</strong> @Model.Commande.Client?.Adresse</p>
+
+                <hr>
+
+                <h5 class="mt-4">Détails de la Commande</h5>
+                <table class="table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ligne in Model.Commande.LignesCommande ?? new List<Models.LigneCommande>())
+                        {
+                            <tr>
+                                <td>@ligne.Article?.Nom</td>
+                                <td>@ligne.PrixUnitaire.ToString("C")</td>
+                                <td>@ligne.Quantite</td>
+                                <td>@ligne.Subtotal.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div class="row mt-4">
+                    <div class="col-md-6 ms-auto">
+                        <div class="bg-light p-3 rounded">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>Montant Total:</strong>
+                                <strong class="text-success">@Model.Commande.MontantTotal.ToString("C")</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="/" class="btn btn-primary w-100">Retourner à l'Accueil</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <h5>Commande Non Trouvée</h5>
+            <a href="/">Retourner à l'Accueil</a>
+        </div>
+    }
+</div>
